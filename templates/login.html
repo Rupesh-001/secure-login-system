@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Login</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="box">
+
+    <h2>
+        <i class="fa-solid fa-shield-halved"></i>
+        Secure Login
+    </h2>
+
+    <p class="subtitle">
+        Sign in to access your protected account
+    </p>
+
+    <form method="POST" autocomplete="off">
+
+        <div class="input-box">
+            <i class="fa-solid fa-user left-icon"></i>
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Username"
+                autocomplete="off"
+                required>
+        </div>
+
+        <div class="input-box">
+            <i class="fa-solid fa-lock left-icon"></i>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Password"
+                autocomplete="new-password"
+                required>
+
+            <i class="fa-solid fa-eye eye-icon"
+               onclick="togglePassword('password', this)">
+            </i>
+        </div>
+
+        <button type="submit">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            Login
+        </button>
+
+    </form>
+
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+
+    <a href="/register">
+        Create Account
+    </a>
+
+</div>
+
+<script>
+function togglePassword(id, icon) {
+
+    const field = document.getElementById(id);
+
+    if (field.type === "password") {
+        field.type = "text";
+        icon.classList.replace("fa-eye", "fa-eye-slash");
+    } else {
+        field.type = "password";
+        icon.classList.replace("fa-eye-slash", "fa-eye");
+    }
+}
+</script>
+
+</body>
+</html>

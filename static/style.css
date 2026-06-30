@@ -1,0 +1,193 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    padding:20px;
+
+    background:
+    radial-gradient(circle at top left,
+    rgba(0,255,255,0.2), transparent 40%),
+    radial-gradient(circle at bottom right,
+    rgba(138,43,226,0.3), transparent 40%),
+    #050816;
+}
+
+/* Cards */
+
+.box{
+    width:500px;
+    padding:40px;
+    border-radius:30px;
+
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+
+    border:1px solid
+    rgba(255,255,255,0.12);
+
+    box-shadow:
+    0 0 25px rgba(0,255,255,0.25),
+    0 0 60px rgba(138,43,226,0.20);
+}
+
+.register-box{
+    width:1000px;
+}
+
+/* Headings */
+
+h2{
+    color:white;
+    text-align:center;
+    font-size:34px;
+    margin-bottom:10px;
+}
+
+h2 i{
+    color:cyan;
+    margin-right:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:rgba(255,255,255,0.65);
+    margin-bottom:25px;
+    font-size:14px;
+}
+
+/* Forms */
+
+.box form{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.register-box form{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+/* Inputs */
+
+.input-box{
+    position:relative;
+}
+
+.input-box input{
+    width:100%;
+    height:60px;
+    padding:0 55px;
+
+    border:none;
+    outline:none;
+
+    background:
+    rgba(255,255,255,0.08);
+
+    border-radius:18px;
+
+    border:1px solid
+    rgba(255,255,255,0.12);
+
+    color:white;
+    font-size:16px;
+}
+
+.input-box input::placeholder{
+    color:rgba(255,255,255,0.6);
+}
+
+.input-box input:focus{
+    border:1px solid cyan;
+
+    box-shadow:
+    0 0 12px cyan,
+    0 0 24px rgba(0,255,255,0.25);
+}
+
+/* Icons */
+
+.left-icon{
+    position:absolute;
+    left:20px;
+    top:50%;
+    transform:translateY(-50%);
+    color:cyan;
+}
+
+.eye-icon{
+    position:absolute;
+    right:20px;
+    top:50%;
+    transform:translateY(-50%);
+    color:rgba(255,255,255,0.7);
+    cursor:pointer;
+}
+
+.eye-icon:hover{
+    color:cyan;
+}
+
+/* Password Rules */
+
+small{
+    padding:12px;
+    border-radius:15px;
+
+    background:
+    rgba(255,255,255,0.08);
+
+    color:#ff7b7b;
+
+    line-height:22px;
+    font-size:12px;
+}
+
+/* Button */
+
+button{
+    height:58px;
+
+    border:none;
+    border-radius:18px;
+
+    background:
+    linear-gradient(
+    90deg,
+    #00f2fe,
+    #4facfe,
+    #8e2de2);
+
+    color:white;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+button:hover{
+    transform:translateY(-3px);
+}
+
+/* Links */
+
+a{
+    text-align:center;
+    color:cyan;
+    text-decoration:none;
+}
+
+p{
+    color:#ff7b7b;
+    text-align:center;
+}

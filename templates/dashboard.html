@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="box">
+
+    <h2>
+        <i class="fa-solid fa-circle-check"></i>
+        Dashboard
+    </h2>
+
+    <h3 style="color:white; text-align:center;">
+        Welcome, {{ user }}
+    </h3>
+
+    <br>
+
+    <p style="color:cyan;">
+        <i class="fa-solid fa-shield-check"></i>
+        You are securely logged in.
+    </p>
+
+    <br>
+
+    <a href="/logout">
+        <button>
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </button>
+    </a>
+
+</div>
+
+</body>
+</html>

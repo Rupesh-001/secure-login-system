@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="box register-box">
+
+    <h2>
+        <i class="fa-solid fa-user-shield"></i>
+        Create Account
+    </h2>
+
+    <p class="subtitle">
+        Register to create your secure account
+    </p>
+
+    <form method="POST" autocomplete="off">
+
+        <div class="input-box">
+            <i class="fa-solid fa-user left-icon"></i>
+
+            <input
+                type="text"
+                name="fullname"
+                placeholder="Full Name"
+                required>
+        </div>
+
+        <div class="input-box">
+            <i class="fa-solid fa-user-secret left-icon"></i>
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Username"
+                autocomplete="off"
+                required>
+        </div>
+
+        <div class="input-box">
+            <i class="fa-solid fa-phone left-icon"></i>
+
+            <input
+                type="tel"
+                name="phone"
+                placeholder="Phone Number"
+                maxlength="10"
+                pattern="[0-9]{10}"
+                required>
+        </div>
+
+        <div class="input-box">
+            <i class="fa-solid fa-envelope left-icon"></i>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Email Address"
+                autocomplete="off"
+                required>
+        </div>
+
+        <div class="input-box">
+            <i class="fa-solid fa-calendar left-icon"></i>
+
+            <input
+                type="date"
+                name="dob"
+                required>
+        </div>
+
+        <div class="input-box">
+            <i class="fa-solid fa-lock left-icon"></i>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Create Password"
+                autocomplete="new-password"
+                required>
+
+            <i class="fa-solid fa-eye eye-icon"
+               onclick="togglePassword('password', this)">
+            </i>
+        </div>
+
+        <div class="input-box">
+            <i class="fa-solid fa-lock left-icon"></i>
+
+            <input
+                type="password"
+                id="confirm"
+                name="confirm"
+                placeholder="Confirm Password"
+                autocomplete="new-password"
+                required>
+
+            <i class="fa-solid fa-eye eye-icon"
+               onclick="togglePassword('confirm', this)">
+            </i>
+        </div>
+
+        <small id="strength">
+            Password must contain:
+            <br>✔ Uppercase Letter
+            <br>✔ Lowercase Letter
+            <br>✔ Number
+            <br>✔ Special Character
+            <br>✔ Minimum 8 Characters
+        </small>
+
+        <button type="submit">
+            <i class="fa-solid fa-user-plus"></i>
+            Register
+        </button>
+
+    </form>
+
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+
+</div>
+
+<script>
+function togglePassword(id, icon) {
+
+    const field = document.getElementById(id);
+
+    if (field.type === "password") {
+        field.type = "text";
+        icon.classList.replace("fa-eye", "fa-eye-slash");
+    } else {
+        field.type = "password";
+        icon.classList.replace("fa-eye-slash", "fa-eye");
+    }
+}
+
+const password =
+document.getElementById("password");
+
+const strength =
+document.getElementById("strength");
+
+password.addEventListener("keyup", function () {
+
+    const value = password.value;
+
+    const upper = /[A-Z]/.test(value);
+    const lower = /[a-z]/.test(value);
+    const number = /[0-9]/.test(value);
+    const special =
+        /[!@#$%^&*(),.?":{}|<>]/.test(value);
+    const length = value.length >= 8;
+
+    if (
+        upper &&
+        lower &&
+        number &&
+        special &&
+        length
+    ) {
+        strength.innerHTML =
+            "🟢 Strong Password";
+        strength.style.color =
+            "#00ff88";
+    }
+    else {
+        strength.innerHTML = `
+            Password must contain:
+            <br>✔ Uppercase Letter
+            <br>✔ Lowercase Letter
+            <br>✔ Number
+            <br>✔ Special Character
+            <br>✔ Minimum 8 Characters
+        `;
+        strength.style.color =
+            "#ff7b7b";
+    }
+});
+</script>
+
+</body>
+</html>
